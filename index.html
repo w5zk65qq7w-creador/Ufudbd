@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Tesesa ✨</title>
+    <style>
+        :root {
+            --boreal-1: #00d2ff;
+            --boreal-2: #3a7bd5;
+            --boreal-3: #12fff7;
+            --bg: #050510;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Fondo Boreal Animado */
+        .boreal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(125deg, #050510, #102a43, #050510);
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 150, 0.1), transparent 50%);
+            filter: blur(60px);
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translateX(-20%) translateY(-10%); }
+            to { transform: translateX(10%) translateY(10%); }
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--boreal-1), var(--boreal-2));
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            touch-action: manipulation;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .hidden { display: none; }
+
+        /* Estilo para el juego de los dedos */
+        .finger-btn { font-size: 0.9em; width: 80%; }
+        
+        #final-message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #fff;
+            text-shadow: 0 0 10px var(--boreal-3);
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="boreal-bg"><div class="aurora"></div></div>
+
+<div class="container">
+    <h1 style="color: var(--boreal-3);">✨ Hola Mi Amor ✨</h1>
+    <p>Supera estos 5 retos para ver mi mensaje...</p>
+
+    <div id="game1" class="card">
+        <h3>🖐️ Reto 1: Nombra los dedos</h3>
+        <p id="finger-q">¿Cómo se llama el dedo que usamos para los anillos?</p>
+        <div id="finger-options">
+            <button onclick="checkFinger('Pulgar', false)">Pulgar</button>
+            <button onclick="checkFinger('Anular', true)">Anular</button>
+            <button onclick="checkFinger('Índice', false)">Índice</button>
+        </div>
+    </div>
+
+    <div id="game2" class="card hidden">
+        <h3>⚡ Reto 2: Velocidad</h3>
+        <p>¡Dale click al botón 10 veces rápido!</p>
+        <button id="clicker" onclick="tapGame()">Clicks: 0</button>
+    </div>
+
+    <div id="game3" class="card hidden">
+        <h3>🤔 Reto 3: Adivinanza</h3>
+        <p>¿Qué tiene llaves pero no abre cerraduras, tiene espacio pero no tiene cuartos y te permite entrar pero no salir?</p>
+        <button onclick="checkRiddle(false)">Un mapa</button>
+        <button onclick="checkRiddle(true)">El teclado</button>
+        <button onclick="checkRiddle(false)">El aire</button>
+    </div>
+
+    <div id="game4" class="card hidden">
+        <h3>🧠 Reto 4: Memoria</h3>
+        <p>¿De qué color es el cielo boreal del fondo?</p>
+        <button onclick="checkMemory(true)">Azul/Verde</button>
+        <button onclick="checkMemory(false)">Rojo pasión</button>
+    </div>
+
+    <div id="game5" class="card hidden">
+        <h3>🍀 Reto 5: Tu Suerte</h3>
+        <p>Elige el cofre con el premio:</p>
+        <button onclick="win()">🎁</button>
+        <button onclick="win()">🎁</button>
+        <button onclick="win()">🎁</button>
+    </div>
+
+    <div id="final-message" class="card hidden">
+        <h2>💖 Mi Novia Hermosa 💖</h2>
+        <p>¡Te amo muto! Y nunca voy a dejar de estar orgullosa de ti porque eres mera tesa. No importa cómo te vaya en las cosas, siempre voy a estar para apoyarte y amarte porque eso es lo que me importa: estar para ti en buenos y malos momentos. Quiero ser un apoyo para ti, no importa la hora o el lugar; si quieres que vaya, lo intentaré porque por vos hago lo que sea, mi amor. 🌌✨</p>
+    </div>
+</div>
+
+<script>
+    let clicks = 0;
+
+    function nextGame(current, next) {
+        document.getElementById('game' + current).classList.add('hidden');
+        document.getElementById(next).classList.remove('hidden');
+    }
+
+    function checkFinger(name, correct) {
+        if(correct) {
+            alert("¡Muy bien, inteligente! 😍");
+            nextGame(1, 'game2');
+        } else {
+            alert("¡Nop! Intenta de nuevo, mi tesa.");
+        }
+    }
+
+    function tapGame() {
+        clicks++;
+        document.getElementById('clicker').innerText = "Clicks: " + clicks;
+        if(clicks >= 10) {
+            nextGame(2, 'game3');
+        }
+    }
+
+    function checkRiddle(correct) {
+        if(correct) {
+            nextGame(3, 'game4');
+        } else {
+            alert("Casi... ¡Piénsalo bien!");
+        }
+    }
+
+    function checkMemory(correct) {
+        if(correct) {
+            nextGame(4, 'game5');
+        } else {
+            alert("¿No estabas viendo el fondo? jaja");
+        }
+    }
+
+    function win() {
+        nextGame(5, 'final-message');
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
